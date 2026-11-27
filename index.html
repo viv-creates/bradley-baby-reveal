@@ -483,7 +483,9 @@ html[lang^="zh"] .sub{line-height:1.75}
       state.guesses = d.guesses || [];
       state.revealed = !!d.revealed;
       state.gender = (d.gender || "").toLowerCase();
-      if (d.revealAt) state.revealAt = d.revealAt;
+      // Count down to whichever is later: the Sheet's revealAt or REVEAL_AT above.
+      // (Keeps the countdown right even if the Sheet still has an older date.)
+      if (d.revealAt) state.revealAt = new Date(d.revealAt) > new Date(CONFIG.REVEAL_AT) ? d.revealAt : CONFIG.REVEAL_AT;
     }
     if (PREVIEW === "boy" || PREVIEW === "girl") { state.revealed = true; state.gender = PREVIEW; }
   }
